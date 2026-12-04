@@ -166,6 +166,7 @@ The repository contains the complete full-circle design: the CORDIC engine and t
 ├── cordic.v                 # full-circle design (contains module complete_cordic)
 ├── tb/_cordic.v             # self-checking testbench
 ├── CORDIC_TEAM_ALPHA.pptx   # presentation
+├──screenshot of output waveform
 └── README.md
 ```
 
