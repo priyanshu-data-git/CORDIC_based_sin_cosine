@@ -213,13 +213,6 @@ Full-circle design, 361 angles (0° to 360°), error limit 0.002.
 
 **TEAM ALPHA**, B.Tech 2nd year, MNNIT Allahabad
 
-| Name | Role |
-|---|---|
-| _Member 1_ | |
-| _Member 2_ | |
-
-Mentor: _name_
-
 Built for **Avishkar**, organised by the **Electronics Society, MNNIT Allahabad** (RTL Rush 2026).
 
 ---
