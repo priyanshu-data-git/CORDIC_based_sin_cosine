@@ -155,16 +155,34 @@ CORDIC only converges for angles up to about ±99.9°, so the input is folded in
 
 Thresholds in 1/256° units: 90° = 23040, 180° = 46080, 270° = 69120, 360° = 92160. A negative angle `-a` is entered as `360 - a`.
 
+---
+
+## Repository structure
+
+The repository contains the complete full-circle design: the CORDIC engine and the quadrant mapper are in a single module. The file is named `cordic.v`, but the module inside it is called `complete_cordic`. Verilog does not require the two names to match, and the testbench instantiates the module name.
+
+```
+.
+├── cordic.v                 # full-circle design (contains module complete_cordic)
+├── tb/_cordic.v             # self-checking testbench
+├── CORDIC_TEAM_ALPHA.pptx   # presentation
+└── README.md
+```
+
+---
+
+## Simulation
+
 ### Vivado (XSim)
 
-1. Create a project and add `rtl/complete_cordic.v` as a design source.
+1. Create a project and add `rtl/cordic.v` as a design source (its module is `complete_cordic`).
 2. Add `tb/tb_complete_cordic.v` as a simulation source and set `tb_complete_cordic` as the top module.
 3. Run Behavioral Simulation, then **Run All**. The testbench ends with `$finish` and prints the final report in the Tcl console.
 
 ### Icarus Verilog
 
 ```bash
-iverilog -g2012 -o sim rtl/complete_cordic.v tb/tb_complete_cordic.v
+iverilog -g2012 -o sim rtl/cordic.v tb/tb_complete_cordic.v
 vvp sim
 ```
 
@@ -208,11 +226,11 @@ Full-circle design, 361 angles (0° to 360°), error limit 0.002.
 - Not pipelined: one result every `ITERATIONS + 1` clocks (counting the load edge).
 
 ---
-
-## Team
-
 **TEAM ALPHA**, B.Tech 2nd year, MNNIT Allahabad
-
 Built for **Avishkar**, organised by the **Electronics Society, MNNIT Allahabad** (RTL Rush 2026).
 
 ---
+
+## License
+
+Add a license of your choice (for example MIT) before publishing.
